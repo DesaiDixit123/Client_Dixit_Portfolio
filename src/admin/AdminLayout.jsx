@@ -1,10 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
-import { FiLayout, FiBriefcase, FiZap, FiBookOpen, FiLogOut, FiMenu, FiX, FiMessageSquare, FiShield, FiCode } from 'react-icons/fi';
+import { FiLayout, FiBriefcase, FiZap, FiBookOpen, FiLogOut, FiMenu, FiX, FiMessageSquare, FiCode, FiUser, FiClock, FiCpu, FiStar } from 'react-icons/fi';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import useSEO from '../hooks/useSEO';
+
+const profileImg = 'https://res.cloudinary.com/dvappeqip/image/upload/v1795760174/Project-Portfolio/brand/portrait.png';
+const logoIcon = 'https://res.cloudinary.com/dvappeqip/image/upload/v1795760176/Project-Portfolio/brand/logoIcon.png';
 
 const AdminLayout = () => {
+    useSEO({ title: 'Admin Studio | Dixit Desai', noIndex: true, canonicalPath: '/admin' });
     const [isSidebarOpen, setSidebarOpen] = useState(true);
     const navigate = useNavigate();
 
@@ -24,9 +29,13 @@ const AdminLayout = () => {
 
     const menuItems = [
         { name: 'Dashboard', icon: FiLayout, path: '/admin/dashboard' },
+        { name: 'Profile & Stats', icon: FiUser, path: '/admin/profile' },
+        { name: 'Experience', icon: FiClock, path: '/admin/experience' },
         { name: 'Projects', icon: FiBriefcase, path: '/admin/projects' },
         { name: 'Languages', icon: FiCode, path: '/admin/project-languages' },
+        { name: 'Skills', icon: FiCpu, path: '/admin/skills' },
         { name: 'Services', icon: FiZap, path: '/admin/services' },
+        { name: 'Testimonials', icon: FiStar, path: '/admin/testimonials' },
         { name: 'Blogs', icon: FiBookOpen, path: '/admin/blogs' },
         { name: 'Inquiries', icon: FiMessageSquare, path: '/admin/inquiries' },
     ];
@@ -41,8 +50,8 @@ const AdminLayout = () => {
                     {/* Sidebar Header */}
                     <div className="p-10">
                         <div className="flex items-center gap-4 group">
-                            <div className="h-12 w-12 bg-gradient-to-br from-[#006599] to-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-2xl shadow-blue-500/20 group-hover:rotate-12 transition-transform duration-500">
-                                <FiShield size={24} />
+                            <div className="h-12 w-12 bg-[#0B0F19] rounded-2xl p-2 flex items-center justify-center shadow-2xl shadow-blue-500/20 group-hover:rotate-6 transition-transform duration-500">
+                                <img src={logoIcon} alt="Dixit Desai Logo" className="h-full w-full object-contain" />
                             </div>
                             <div>
                                 <h1 className="text-xl font-black text-gray-900 dark:text-white tracking-tighter leading-none">Command.</h1>
@@ -101,7 +110,9 @@ const AdminLayout = () => {
                             <p className="text-xs font-black text-gray-900 dark:text-white tracking-tight">Dixit Desai</p>
                             <p className="text-[9px] font-black uppercase text-gray-400">Master Administrator</p>
                         </div>
-                        <div className="h-10 w-10 rounded-xl bg-gray-100 dark:bg-zinc-800 border-2 border-white dark:border-zinc-700 shadow-sm" />
+                        <div className="h-10 w-10 rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-800 border-2 border-white dark:border-zinc-700 shadow-sm">
+                            <img src={profileImg} alt="Dixit Desai" className="h-full w-full object-cover object-top" />
+                        </div>
                     </div>
                 </header>
 

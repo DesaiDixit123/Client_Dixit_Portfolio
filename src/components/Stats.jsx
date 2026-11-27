@@ -1,12 +1,17 @@
 import React from 'react';
-import { FiCheckCircle, FiUsers, FiCoffee, FiAward } from 'react-icons/fi';
+import { FiCheckCircle, FiUsers, FiSmartphone, FiAward } from 'react-icons/fi';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Stats() {
-    const stats = [
-        { label: "Project Completed", value: "750+", icon: <FiCheckCircle className="text-3xl text-cyan-400" /> },
-        { label: "Happy Clients", value: "500+", icon: <FiUsers className="text-3xl text-purple-400" /> },
-        { label: "Cups of Coffee", value: "1000+", icon: <FiCoffee className="text-3xl text-orange-400" /> },
-        { label: "Years Experience", value: "7+", icon: <FiAward className="text-3xl text-blue-400" /> },
+    const { stats } = usePortfolio();
+    const display = stats?.display || {};
+    const counts = stats?.counts || {};
+
+    const statItems = [
+        { label: "Projects Delivered", value: display.projectsCompleted || `${counts.projects || 18}`, icon: <FiCheckCircle className="text-3xl text-cyan-400" /> },
+        { label: "Play Store Apps", value: display.playStoreApps || `${counts.playStoreApps || 12}`, icon: <FiSmartphone className="text-3xl text-orange-400" /> },
+        { label: "Happy Clients", value: display.happyClients || "12+", icon: <FiUsers className="text-3xl text-purple-400" /> },
+        { label: "Years Experience", value: display.yearsExperience || "2.5+", icon: <FiAward className="text-3xl text-blue-400" /> },
     ];
 
     return (
@@ -16,7 +21,7 @@ export default function Stats() {
             
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-                    {stats.map((stat, index) => (
+                    {statItems.map((stat, index) => (
                         <div 
                             key={index}
                             data-aos="fade-up"

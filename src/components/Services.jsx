@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation } from "react-router-dom";
-import { FiMonitor, FiServer, FiLayers, FiActivity, FiDatabase, FiLock } from 'react-icons/fi';
-import servicesData from "../data/services.json";
+import { FiMonitor, FiServer, FiLayers, FiActivity, FiDatabase, FiLock, FiSmartphone, FiCode, FiCpu, FiUsers, FiGrid, FiEdit3 } from 'react-icons/fi';
+import api from "../api/client";
+import fallbackServices from "../data/services.json";
+import useSEO from "../hooks/useSEO";
 
 const iconMap = {
     FiMonitor: <FiMonitor className="text-4xl text-cyan-400" />,
@@ -10,14 +12,47 @@ const iconMap = {
     FiDatabase: <FiDatabase className="text-4xl text-green-400" />,
     FiActivity: <FiActivity className="text-4xl text-yellow-400" />,
     FiLock: <FiLock className="text-4xl text-red-500" />,
+    FiSmartphone: <FiSmartphone className="text-4xl text-pink-400" />,
+    FiCode: <FiCode className="text-4xl text-cyan-400" />,
+    FiCpu: <FiCpu className="text-4xl text-indigo-400" />,
+    FiUsers: <FiUsers className="text-4xl text-emerald-400" />,
+    FiGrid: <FiGrid className="text-4xl text-amber-400" />,
+    FiEdit3: <FiEdit3 className="text-4xl text-violet-400" />,
 };
 
 export default function Services({ isEmbedded = false }) {
     const location = useLocation();
     const isHomePage = location.pathname === "/";
-    const services = servicesData.map(service => ({
+    useSEO(
+        !isHomePage
+            ? {
+                  title: "Services — Web, Mobile, Custom Software, CRM, ERP & CMS | Dixit Desai",
+                  description:
+                      "Hire Dixit Desai for Frontend, Backend, Flutter/React Native Mobile Apps, Custom Software Development, CRM, ERP, CMS, and API Integration services.",
+                  canonicalPath: "/services",
+              }
+            : {}
+    );
+    const [servicesRaw, setServicesRaw] = useState(fallbackServices);
+
+    useEffect(() => {
+        const loadServices = async () => {
+            try {
+                const res = await api.get("/services");
+                if (Array.isArray(res.data?.data) && res.data.data.length > 0) {
+                    setServicesRaw(res.data.data);
+                }
+            } catch (err) {
+                console.warn("Using fallback services:", err.message);
+            }
+        };
+        loadServices();
+    }, []);
+
+    const services = servicesRaw.map((service) => ({
         ...service,
-        icon: iconMap[service.icon] || <FiMonitor className="text-4xl text-cyan-400" />
+        features: service.features || service.points || [],
+        iconEl: iconMap[service.icon] || <FiMonitor className="text-4xl text-cyan-400" />,
     }));
 
     const content = (
@@ -37,24 +72,20 @@ export default function Services({ isEmbedded = false }) {
             </div>
 
             <div className="grid lg:grid-cols-3 md:grid-cols-1 gap-8">
-                {(isHomePage ? services.slice(0, 3) : services).map((service, index) => (
-                    <div 
-                        key={index} 
+                {(isHomePage ? services.slice(0, 7) : services).map((service, index) => (
+                    <div
+                        key={service._id || index}
                         className="group bg-[#151925] border border-gray-800 rounded-3xl p-8 hover:bg-[#1a1f2e] hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-2 flex flex-col"
                         data-aos="fade-up"
                         data-aos-delay={index * 150}
                     >
                         <div className="mb-6 p-4 bg-white/[0.02] rounded-2xl w-fit group-hover:scale-110 transition-transform duration-300">
-                            {service.icon}
+                            {service.iconEl}
                         </div>
-                        
-                        <h4 className="text-2xl font-bold text-white mb-4">
-                            {service.title}
-                        </h4>
-                        
-                        <p className="text-gray-400 leading-relaxed mb-8 flex-grow">
-                            {service.description}
-                        </p>
+
+                        <h4 className="text-2xl font-bold text-white mb-4">{service.title}</h4>
+
+                        <p className="text-gray-400 leading-relaxed mb-8 flex-grow">{service.description}</p>
 
                         <ul className="space-y-3">
                             {service.features.map((feature, i) => (
@@ -74,7 +105,6 @@ export default function Services({ isEmbedded = false }) {
 
     return (
         <section className={`w-full relative z-10 overflow-hidden ${isHomePage ? "py-20 bg-[#030014]" : "pt-32 pb-20 bg-[#030014]"}`}>
-            {/* Background Orbs (Only on dedicated page) */}
             {!isHomePage && (
                 <>
                     <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-purple-600/10 rounded-full filter blur-[120px] opacity-40 z-0 pointer-events-none" />

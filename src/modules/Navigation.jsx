@@ -1,9 +1,14 @@
 import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { FaFacebookF, FaXTwitter, FaLinkedinIn, FaGithub } from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaGithub } from "react-icons/fa6";
 import { FiMenu, FiX } from "react-icons/fi";
+import { usePortfolio } from "../context/PortfolioContext";
+
+const DEFAULT_LOGO_FULL = "https://res.cloudinary.com/dvappeqip/image/upload/v1795760175/Project-Portfolio/brand/logoFull.png";
 
 export default function Navigation() {
+    const { profile } = usePortfolio();
+    const socials = profile?.socials || {};
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const location = useLocation();
@@ -43,13 +48,12 @@ export default function Navigation() {
         >
             <div className="flex items-center justify-between w-full px-4 md:px-6 lg:px-8 py-4 lg:py-5">
                 {/* Left Section: Logo */}
-                <NavLink to="/" className="flex items-center gap-1.5 group">
-                    <div className="relative flex items-center justify-center h-8 w-8 lg:h-9 lg:w-9 rounded-full border-[2px] border-cyan-500 text-cyan-500 group-hover:bg-cyan-500 group-hover:text-[#0B0F19] transition-all duration-300 overflow-hidden">
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute inset-0 w-full h-full p-1 stroke-current stroke-[2.5] stroke-linecap-round stroke-linejoin-round">
-                            <path d="M6 4V20H13C16.866 20 20 16.4183 20 12C20 7.58172 16.866 4 13 4H6Z" />
-                        </svg>
-                    </div>
-                    <span className="text-xl lg:text-2xl font-bold text-white tracking-wide">ixit</span>
+                <NavLink to="/" className="flex items-center group">
+                    <img
+                        src={profile?.logoFullUrl || DEFAULT_LOGO_FULL}
+                        alt="Dixit Desai - Full Stack Developer"
+                        className="h-9 sm:h-10 lg:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
                 </NavLink>
 
                 {/* Right Section: Navigation Links & Socials */}
@@ -91,10 +95,10 @@ export default function Navigation() {
 
                     {/* Social Icons */}
                     <div className="flex items-center gap-4 lg:gap-5 text-gray-300">
-                        <a href="#" className="hover:text-white transition-colors"><FaFacebookF size={15} /></a>
-                        <a href="#" className="hover:text-white transition-colors"><FaXTwitter size={15} /></a>
-                        <a href="#" className="hover:text-white transition-colors"><FaLinkedinIn size={15} /></a>
-                        <a href="#" className="hover:text-white transition-colors"><FaGithub size={15} /></a>
+                        {socials.facebook && <a href={socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-white transition-colors"><FaFacebookF size={15} /></a>}
+                        {socials.instagram && <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-white transition-colors"><FaInstagram size={16} /></a>}
+                        {socials.linkedin && <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-white transition-colors"><FaLinkedinIn size={15} /></a>}
+                        {socials.github && <a href={socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-white transition-colors"><FaGithub size={15} /></a>}
                     </div>
                 </div>
 
@@ -147,10 +151,10 @@ export default function Navigation() {
                     
                     {/* Mobile Socials */}
                     <div className="flex items-center gap-6 pt-6 border-t border-gray-800 text-gray-400">
-                        <a href="#" className="hover:text-white"><FaFacebookF size={18} /></a>
-                        <a href="#" className="hover:text-white"><FaXTwitter size={18} /></a>
-                        <a href="#" className="hover:text-white"><FaLinkedinIn size={18} /></a>
-                        <a href="#" className="hover:text-white"><FaGithub size={18} /></a>
+                        {socials.facebook && <a href={socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-white"><FaFacebookF size={18} /></a>}
+                        {socials.instagram && <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-white"><FaInstagram size={19} /></a>}
+                        {socials.linkedin && <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-white"><FaLinkedinIn size={18} /></a>}
+                        {socials.github && <a href={socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-white"><FaGithub size={18} /></a>}
                     </div>
                 </div>
             </div>

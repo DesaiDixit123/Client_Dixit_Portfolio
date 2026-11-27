@@ -1,27 +1,29 @@
-import projectsData from "../../data/projects.json";
-
-
-const BASE_URL = "/api/projects";
+import api from "../../api/client";
+import fallbackProjects from "../../data/projects.json";
 
 export const fetchProjects = async () => {
   try {
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 500));
-    return { data: projectsData }; 
+    const res = await api.get("/projects");
+    if (res.data?.data) {
+      return { data: res.data.data };
+    }
+    return { data: fallbackProjects };
   } catch (error) {
-    console.error("Error fetching projects:", error);
-    throw error;
+    console.warn("Falling back to static projects.json:", error.message);
+    return { data: fallbackProjects };
   }
 };
 
-
 export const fetchProjectsById = async (id) => {
   try {
-    await new Promise(resolve => setTimeout(resolve, 500));
-    const project = projectsData.find(p => p._id === id);
-    return { data: project };
+    const res = await api.get(`/projects/${id}`);
+    if (res.data?.data) {
+      return { data: res.data.data };
+    }
+    return { data: fallbackProjects.find((p) => p._id === id) || null };
   } catch (error) {
-    console.log("Error Fetching Projects By Id", error);
-    return null;
+    console.warn("Falling back to static project lookup:", error.message);
+    const project = fallbackProjects.find((p) => p._id === id) || null;
+    return { data: project };
   }
 };

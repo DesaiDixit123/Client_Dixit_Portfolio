@@ -1,32 +1,142 @@
 [
-    {
-        "title": "Frontend Development",
-        "description": "Crafting pixel-perfect, responsive, and highly interactive user interfaces using modern frameworks like React and Next.js. I focus on accessibility, performance, and seamless animations to deliver exceptional digital experiences.",
-        "features": ["React & Next.js", "Tailwind CSS", "Framer Motion & AOS", "Responsive Design"]
-    },
-    {
-        "title": "Backend Development",
-        "description": "Architecting robust, secure, and scalable server-side applications. I build efficient RESTful APIs and integrate complex databases using Node.js, Python, and the Django ecosystem to power dynamic applications.",
-        "features": ["Node.js & Express", "Python & Django", "RESTful APIs", "Database Architecture"]
-    },
-    {
-        "title": "Full Lifecycle & Architecture",
-        "description": "Navigating the complete software development lifecycle from concept to deployment. I ensure end-to-end product delivery, implementing CI/CD pipelines and scalable cloud infrastructure for long-term business value.",
-        "features": ["System Architecture", "Cloud Deployment (AWS)", "Docker & CI/CD", "Performance Optimization"]
-    },
-    {
-        "title": "Database Management",
-        "description": "Designing and scaling high-performance database architectures. I specialize in schema design, query optimization, and data modeling for both SQL (PostgreSQL/MySQL) and NoSQL (MongoDB) databases.",
-        "features": ["Schema Design", "Query Optimization", "Data Migration", "MongoDB & PostgreSQL"]
-    },
-    {
-        "title": "API Strategy & Integration",
-        "description": "Building robust, well-documented API ecosystems. I focus on developing secure RESTful and GraphQL endpoints that enable seamless communication between your frontend and complex backend services.",
-        "features": ["RESTful API Design", "GraphQL Integration", "API Documentation", "Third-party Services"]
-    },
-    {
-        "title": "Secure Web Solutions",
-        "description": "Implementing industry-standard security protocols to protect your data and users. I integrate JWT authentication, OAuth, and SSL encryption to ensure your applications are robust against modern threats.",
-        "features": ["JWT & OAuth Integration", "Data Encryption", "Secure Auth Workflows", "Vulnerability Auditing"]
-    }
+  {
+    "_id": "abac7090d64d90319fb157ed",
+    "title": "Frontend Development",
+    "icon": "FiMonitor",
+    "description": "Crafting pixel-perfect, responsive, and highly interactive user interfaces using modern frameworks like React and Next.js.",
+    "features": [
+      "React & Next.js",
+      "Tailwind CSS",
+      "Framer Motion & AOS",
+      "Responsive Design"
+    ],
+    "createdAt": "2026-11-27T06:24:49.195Z",
+    "updatedAt": "2026-11-27T06:24:49.195Z"
+  },
+  {
+    "_id": "ae0c5b003145eb3dce4e02d0",
+    "title": "Backend Development",
+    "icon": "FiServer",
+    "description": "Architecting robust, secure, and scalable server-side applications with PHP Laravel, CodeIgniter, Node.js, Python, and Django.",
+    "features": [
+      "PHP Laravel & CodeIgniter",
+      "MERN & Python Django",
+      "RESTful APIs",
+      "Database Architecture"
+    ],
+    "createdAt": "2026-11-27T06:24:49.194Z",
+    "updatedAt": "2026-11-27T06:24:49.194Z"
+  },
+  {
+    "_id": "7fcdf199e85952e982b0bfc7",
+    "title": "Mobile App Development",
+    "icon": "FiSmartphone",
+    "description": "Building fast, cross-platform Android and iOS mobile applications using Flutter and React Native.",
+    "features": [
+      "Flutter & Dart",
+      "React Native",
+      "API & Push Integration",
+      "App Store & Play Store Launch"
+    ],
+    "createdAt": "2026-11-27T06:24:49.194Z",
+    "updatedAt": "2026-11-27T06:24:49.194Z"
+  },
+  {
+    "_id": "b8cda695fb27d05f3cf30bb8",
+    "title": "Custom Software Development",
+    "icon": "FiCpu",
+    "description": "Building tailor-made web, desktop, and cloud software engineered around your exact business workflows, automation needs, and long-term scalability.",
+    "features": [
+      "Tailored Business Architecture",
+      "Workflow Automation",
+      "Multi-Role Dashboards",
+      "Scalable Cloud Deployment"
+    ],
+    "createdAt": "2026-11-27T06:24:49.193Z",
+    "updatedAt": "2026-11-27T06:24:49.193Z"
+  },
+  {
+    "_id": "f02a5bf420a04ba4631c1158",
+    "title": "CRM Development",
+    "icon": "FiUsers",
+    "description": "Designing custom Customer Relationship Management systems to track leads, sales pipelines, client follow-ups, quotations, and team performance in real time.",
+    "features": [
+      "Lead & Pipeline Tracking",
+      "Automated Follow-ups & Alerts",
+      "Client & Deal History",
+      "Sales Analytics & Reports"
+    ],
+    "createdAt": "2026-11-27T06:24:49.192Z",
+    "updatedAt": "2026-11-27T06:24:49.192Z"
+  },
+  {
+    "_id": "ccd97623140bbe8a04d9054c",
+    "title": "ERP Solutions",
+    "icon": "FiGrid",
+    "description": "Developing integrated Enterprise Resource Planning platforms that unify inventory, HR/payroll, billing, vendor management, and operations into one central system.",
+    "features": [
+      "Inventory & Order Management",
+      "HRMS, Attendance & Payroll",
+      "Invoicing & Accounts",
+      "Role-Based Access Control"
+    ],
+    "createdAt": "2026-11-27T06:24:49.192Z",
+    "updatedAt": "2026-11-27T06:24:49.192Z"
+  },
+  {
+    "_id": "93e490b1057403a9e6ac916c",
+    "title": "CMS Development",
+    "icon": "FiEdit3",
+    "description": "Creating intuitive, dynamic Content Management Systems and custom admin panels so your team can update pages, catalogs, blogs, and media effortlessly.",
+    "features": [
+      "Custom Admin Dashboards",
+      "Dynamic Pages & Media Library",
+      "SEO-Friendly Architecture",
+      "Multi-User Publishing Control"
+    ],
+    "createdAt": "2026-11-27T06:24:49.191Z",
+    "updatedAt": "2026-11-27T06:24:49.191Z"
+  },
+  {
+    "_id": "510be901734aeb23aa29d3ce",
+    "title": "Database Management",
+    "icon": "FiDatabase",
+    "description": "Designing and scaling high-performance database architectures across SQL and NoSQL systems.",
+    "features": [
+      "Schema Design",
+      "Query Optimization",
+      "Data Migration",
+      "MongoDB & MySQL"
+    ],
+    "createdAt": "2026-11-27T06:24:49.190Z",
+    "updatedAt": "2026-11-27T06:24:49.190Z"
+  },
+  {
+    "_id": "1bf98c846ae1ab9087aac98e",
+    "title": "API Strategy & Integration",
+    "icon": "FiActivity",
+    "description": "Building robust, well-documented API ecosystems with seamless third-party payment and cloud integrations.",
+    "features": [
+      "RESTful API Design",
+      "Payment Gateways",
+      "API Documentation",
+      "Third-party Services"
+    ],
+    "createdAt": "2026-11-27T06:24:49.189Z",
+    "updatedAt": "2026-11-27T06:24:49.189Z"
+  },
+  {
+    "_id": "b62c5a9784da22c5f088df0b",
+    "title": "Secure Web Solutions",
+    "icon": "FiLock",
+    "description": "Implementing industry-standard security protocols including JWT auth, OAuth, and role-based access control.",
+    "features": [
+      "JWT & OAuth Integration",
+      "Role-Based Access",
+      "Data Encryption",
+      "Security Audits"
+    ],
+    "createdAt": "2026-11-27T06:24:49.188Z",
+    "updatedAt": "2026-11-27T06:24:49.188Z"
+  }
 ]

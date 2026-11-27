@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/client';
 import { toast } from 'react-toastify';
 import { FiPlus, FiEdit2, FiTrash2, FiX, FiCheck, FiBookOpen } from 'react-icons/fi';
 
@@ -22,7 +22,7 @@ const ManageBlogs = () => {
 
     const fetchBlogs = async () => {
         try {
-            const res = await axios.get('http://localhost:4000/api/blogs');
+            const res = await api.get('/blogs');
             setBlogs(res.data.data || []);
         } catch (error) {
             toast.error('Failed to fetch blogs');
@@ -47,12 +47,11 @@ const ManageBlogs = () => {
         e.preventDefault();
         setLoading(true);
         try {
-            const config = { headers: { Authorization: `Bearer ${token}` } };
             if (editingBlog) {
-                await axios.put(`http://localhost:4000/api/blogs/${editingBlog._id}`, formData, config);
+                await api.put(`/blogs/${editingBlog._id}`, formData);
                 toast.success('Blog updated');
             } else {
-                await axios.post('http://localhost:4000/api/blogs', formData, config);
+                await api.post('/blogs', formData);
                 toast.success('Blog published');
             }
             setIsModalOpen(false);
@@ -69,9 +68,7 @@ const ManageBlogs = () => {
     const handleDelete = async (id) => {
         if (!window.confirm('Delete this blog post?')) return;
         try {
-            await axios.delete(`http://localhost:4000/api/blogs/${id}`, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
+            await api.delete(`/blogs/${id}`);
             toast.success('Blog removed');
             fetchBlogs();
         } catch (error) {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/client';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -19,7 +19,7 @@ const ManageProjectLanguage = () => {
 
     const fetchLanguages = async () => {
         try {
-            const res = await axios.get('http://localhost:4000/api/languages');
+            const res = await api.get('/languages');
             setLanguages(res.data.data || []);
         } catch (error) {
             toast.error('Failed to fetch languages');
@@ -39,18 +39,13 @@ const ManageProjectLanguage = () => {
 
         setLoading(true);
         try {
-            const config = { headers: { Authorization: `Bearer ${token}` } };
             if (editingLanguage) {
-                // Backend might not have update for language yet, if not, I'll delete and add or just skip update
-                // Given the router only has post, get, delete, I'll just support add/delete for now
-                // or assume if I need update I should check controller.
-                // Looking at projectLanguageRouter.js, there's no PUT. I'll just support ADD.
-                toast.info("Update protocol unavailable. Re-creating entry.");
-                await axios.delete(`http://localhost:4000/api/languages/${editingLanguage._id}`, config);
+                await api.put(`/languages/${editingLanguage._id}`, { name });
+                toast.success('Language updated');
+            } else {
+                await api.post('/languages', { name });
+                toast.success('Language added');
             }
-            
-            await axios.post('http://localhost:4000/api/languages', { name }, config);
-            toast.success('Architecture node established');
             
             setIsModalOpen(false);
             setEditingLanguage(null);
@@ -66,9 +61,7 @@ const ManageProjectLanguage = () => {
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to decommission this language/framework?')) return;
         try {
-            await axios.delete(`http://localhost:4000/api/languages/${id}`, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
+            await api.delete(`/languages/${id}`);
             toast.success('Node removed');
             fetchLanguages();
         } catch (error) {

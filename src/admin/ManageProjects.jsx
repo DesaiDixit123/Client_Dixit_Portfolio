@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/client';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactQuill from 'react-quill';
@@ -20,9 +20,11 @@ const ManageProjects = () => {
 
     const [formData, setFormData] = useState({
         title: '',
+        shortDescription: '',
         description: '',
         projectLanguage: '',
         liveLink: '',
+        isRecent: false,
     });
     const [files, setFiles] = useState({
         image1: null,
@@ -37,7 +39,7 @@ const ManageProjects = () => {
 
     const fetchProjects = async () => {
         try {
-            const res = await axios.get('http://localhost:4000/api/projects');
+            const res = await api.get('/projects');
             setProjects(res.data.data || []);
         } catch (error) {
             toast.error('Failed to fetch projects');
@@ -46,7 +48,7 @@ const ManageProjects = () => {
 
     const fetchLanguages = async () => {
         try {
-            const res = await axios.get('http://localhost:4000/api/languages');
+            const res = await api.get('/languages');
             setLanguages(res.data.data || []);
         } catch (error) {
             console.error('Failed to fetch languages');
@@ -97,12 +99,11 @@ const ManageProjects = () => {
         });
 
         try {
-            const config = { headers: { Authorization: `Bearer ${token}` } };
             if (editingProject) {
-                await axios.put(`http://localhost:4000/api/project/${editingProject._id}`, data, config);
+                await api.put(`/projects/${editingProject._id}`, data);
                 toast.success('Project updated successfully');
             } else {
-                await axios.post('http://localhost:4000/api/projects', data, config);
+                await api.post('/projects', data);
                 toast.success('Project launched successfully');
             }
             setIsModalOpen(false);
@@ -117,7 +118,7 @@ const ManageProjects = () => {
     };
 
     const resetForm = () => {
-        setFormData({ title: '', description: '', projectLanguage: '', liveLink: '' });
+        setFormData({ title: '', shortDescription: '', description: '', projectLanguage: '', liveLink: '', isRecent: false });
         setFiles({ image1: null, image2: null, image3: null, image4: null, image5: null });
         setPreviews({});
     };
@@ -126,9 +127,11 @@ const ManageProjects = () => {
         setEditingProject(project);
         setFormData({
             title: project.title,
+            shortDescription: project.shortDescription || '',
             description: project.description,
             projectLanguage: project.projectLanguage,
             liveLink: project.liveLink || '',
+            isRecent: !!project.isRecent,
         });
         setPreviews({
              image1: project.image1,
@@ -143,9 +146,7 @@ const ManageProjects = () => {
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to decommission this project?')) return;
         try {
-            await axios.delete(`http://localhost:4000/api/projects/${id}`, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
+            await api.delete(`/projects/${id}`);
             toast.success('Project removed');
             fetchProjects();
         } catch (error) {
@@ -320,6 +321,17 @@ const ManageProjects = () => {
                                         </div>
 
                                         <div className="space-y-2">
+                                            <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 px-2">Short Description.</label>
+                                            <textarea
+                                                rows="3"
+                                                placeholder="2-line executive summary shown on cards & hero..."
+                                                className="w-full px-6 py-4 rounded-2xl bg-gray-50 dark:bg-zinc-900 border border-transparent focus:border-[#006599] outline-none text-xs font-medium transition-all"
+                                                value={formData.shortDescription}
+                                                onChange={(e) => setFormData({ ...formData, shortDescription: e.target.value })}
+                                            />
+                                        </div>
+
+                                        <div className="space-y-2">
                                             <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 px-2">External Link.</label>
                                             <div className="relative">
                                                 <FiLink className="absolute left-6 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -332,6 +344,16 @@ const ManageProjects = () => {
                                                 />
                                             </div>
                                         </div>
+
+                                        <label className="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-900 cursor-pointer">
+                                            <input
+                                                type="checkbox"
+                                                checked={!!formData.isRecent}
+                                                onChange={(e) => setFormData({ ...formData, isRecent: e.target.checked })}
+                                                className="h-4 w-4 accent-[#006599]"
+                                            />
+                                            <span className="text-xs font-black uppercase tracking-wider text-gray-700 dark:text-gray-200">Show in Recent Projects</span>
+                                        </label>
 
                                         <div className="space-y-4">
                                             <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 px-2">Experience Assets. <span className="text-rose-500">*</span></label>

@@ -5,10 +5,21 @@ import "slick-carousel/slick/slick-theme.css";
 import { FiExternalLink, FiArrowRight, FiPlus } from 'react-icons/fi';
 import { Link, useLocation } from 'react-router-dom';
 import { fetchProjects } from './api/projectsApi';
+import useSEO from '../hooks/useSEO';
 
 export default function Projects() {
     const location = useLocation();
     const isHomePage = location.pathname === "/";
+    useSEO(
+        !isHomePage
+            ? {
+                  title: "Portfolio & Live Projects | Dixit Desai",
+                  description:
+                      "Explore 18+ live web and mobile projects built by Dixit Desai across MERN Stack, PHP Laravel, CodeIgniter, Python Django, and Flutter (12 Google Play Store apps).",
+                  canonicalPath: "/projects",
+              }
+            : {}
+    );
     const [projects, setProjects] = useState([]);
     const [filteredProjects, setFilteredProjects] = useState([]);
     const [categories, setCategories] = useState(["All"]);
@@ -28,8 +39,12 @@ export default function Projects() {
                 setProjects(data);
                 setFilteredProjects(data);
                 
-                // Extract unique categories
-                const cats = ["All", ...new Set(data.map(p => p.projectLanguage).filter(Boolean))];
+                // Extract unique categories + Recent Projects tab
+                const uniqueLangs = [...new Set(data.map(p => p.projectLanguage).filter(Boolean))];
+                const hasRecent = data.some(p => p.isRecent);
+                const cats = hasRecent
+                    ? ["All", "Recent Projects", ...uniqueLangs]
+                    : ["All", ...uniqueLangs];
                 setCategories(cats);
             } catch (error) {
                 console.error("Error loading projects:", error);
@@ -44,6 +59,8 @@ export default function Projects() {
         setActiveCategory(category);
         if (category === "All") {
             setFilteredProjects(projects);
+        } else if (category === "Recent Projects") {
+            setFilteredProjects(projects.filter(p => p.isRecent));
         } else {
             setFilteredProjects(projects.filter(p => p.projectLanguage === category));
         }
@@ -150,12 +167,26 @@ export default function Projects() {
 const ProjectCard = ({ project }) => (
     <div className="px-0 md:px-2 py-2 h-full w-full">
         <div className="group relative bg-[#1B2130] rounded-[2rem] overflow-hidden border border-white/5 hover:border-cyan-500/30 transition-all duration-500 shadow-xl hover:shadow-cyan-500/10 flex flex-col h-full hover:-translate-y-2">
-            <div className="relative h-64 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] to-transparent opacity-0 group-hover:opacity-60 transition-opacity z-10" />
+            <div className={`relative h-64 overflow-hidden ${project.isMobileApp ? "bg-gradient-to-br from-[#0B0F19] via-[#13192B] to-[#0B0F19] flex items-center justify-center p-3" : ""}`}>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] to-transparent opacity-0 group-hover:opacity-60 transition-opacity z-10 pointer-events-none" />
+                <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
+                    {project.apps?.length > 1 && (
+                        <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-500/90 text-white shadow-lg backdrop-blur-md">
+                            {project.apps.length} Apps
+                        </span>
+                    )}
+                    {project.isRecent && (
+                        <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cyan-500/90 text-[#030014] shadow-lg shadow-cyan-500/30 backdrop-blur-md">
+                            Recent
+                        </span>
+                    )}
+                </div>
                 <img 
                     src={project.image1 || "https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=800&q=80"} 
                     alt={project.title} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    loading="lazy"
+                    decoding="async"
+                    className={project.isMobileApp ? "h-full w-auto max-w-full object-contain rounded-xl shadow-2xl transition-transform duration-700 group-hover:scale-105" : "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"}
                 />
             </div>
             
@@ -164,10 +195,16 @@ const ProjectCard = ({ project }) => (
                     {project.title}
                 </h4>
                 
-                <div 
-                    className="text-gray-400 mb-6 flex-grow min-h-[60px] line-clamp-2 overflow-hidden text-[15px] font-light leading-relaxed" 
-                    dangerouslySetInnerHTML={{ __html: project.description }} 
-                />
+                {project.shortDescription ? (
+                    <p className="text-gray-400 mb-6 flex-grow min-h-[60px] line-clamp-2 overflow-hidden text-[15px] font-light leading-relaxed">
+                        {project.shortDescription}
+                    </p>
+                ) : (
+                    <div 
+                        className="text-gray-400 mb-6 flex-grow min-h-[60px] line-clamp-2 overflow-hidden text-[15px] font-light leading-relaxed" 
+                        dangerouslySetInnerHTML={{ __html: project.description }} 
+                    />
+                )}
                 
                 <div className="flex flex-wrap gap-2 mb-8">
                     {project.projectLanguage && (
